@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard | Campus+</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #f3f2f8;
+    color: #292d45;
+}
+
+.navbar {
+    background: #21183f;
+    color: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #c39cff;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    margin-left: 22px;
+    font-size: 14px;
+}
+
+.navbar a:hover {
+    color: #c39cff;
+}
+
+.container {
+    width: 86%;
+    margin: 40px auto;
+}
+
+.welcome {
+    background: linear-gradient(120deg, #35245e, #7952b8);
+    color: white;
+    padding: 40px;
+    border-radius: 16px;
+    margin-bottom: 32px;
+}
+
+.welcome h1 {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.welcome p {
+    color: #e9ddff;
+    line-height: 1.7;
+}
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 35px;
+}
+
+.summary-card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    border-left: 4px solid #7952b8;
+}
+
+.summary-card h2 {
+    font-size: 27px;
+    color: #7952b8;
+    margin-bottom: 7px;
+}
+
+.summary-card p {
+    color: #777;
+    font-size: 13px;
+}
+
+.section-title {
+    font-size: 23px;
+    margin-bottom: 22px;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.card {
+    background: white;
+    padding: 27px;
+    border-radius: 13px;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.06);
+    border-bottom: 4px solid #7952b8;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+}
+
+.icon {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: #777;
+    font-size: 13px;
+    line-height: 1.7;
+    min-height: 65px;
+    margin-bottom: 18px;
+}
+
+.card a {
+    display: inline-block;
+    background: linear-gradient(90deg, #6342a1, #9469cf);
+    color: white;
+    text-decoration: none;
+    padding: 10px 17px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.card a:hover {
+    opacity: 0.9;
+}
+
+.notice {
+    background: #f1eaff;
+    border-left: 4px solid #7952b8;
+    padding: 18px;
+    border-radius: 8px;
+    margin-top: 35px;
+    color: #49356c;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+footer {
+    background: #21183f;
+    color: #d8d0e9;
+    text-align: center;
+    padding: 20px;
+    margin-top: 55px;
+    font-size: 13px;
+}
+
+@media(max-width: 900px) {
+    .summary-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dashboard-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 600px) {
+    .summary-grid,
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        width: 92%;
+    }
+
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .welcome {
+        padding: 27px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <div class="logo">
+        CAMPUS<span>+</span>
+    </div>
+
+    <nav>
+        <a href="AdminDashboard.html">Dashboard</a>
+        <a href="index.html">Home</a>
+        <a href="login.html">Logout</a>
+    </nav>
+
+</header>
+
+<main class="container">
+
+    <section class="welcome">
+
+        <h1>Welcome, Administrator!</h1>
+
+        <p>
+            Manage campus users, verify ownership claims,
+            monitor recovered belongings and oversee the
+            complete property recovery process.
+        </p>
+
+    </section>
+
+    <!-- SUMMARY -->
+
+    <section class="summary-grid">
+
+        <div class="summary-card">
+            <h2>--</h2>
+            <p>Total Students</p>
+        </div>
+
+        <div class="summary-card">
+            <h2>--</h2>
+            <p>Total Office Staff</p>
+        </div>
+
+        <div class="summary-card">
+            <h2>--</h2>
+            <p>Pending Claims</p>
+        </div>
+
+        <div class="summary-card">
+            <h2>--</h2>
+            <p>Recovered Items</p>
+        </div>
+
+    </section>
+
+    <h2 class="section-title">
+        Administration Services
+    </h2>
+
+    <!-- ADMIN SERVICES -->
+
+    <section class="dashboard-grid">
+
+        <div class="card">
+
+            <div class="icon">🎓</div>
+
+            <h3>Student Management</h3>
+
+            <p>
+                View student accounts and manage student
+                registration records.
+            </p>
+
+            <a href="AdminOperations.html">
+                Manage Students
+            </a>
+
+        </div>
+
+        <div class="card">
+
+            <div class="icon">🏢</div>
+
+            <h3>Office Staff Management</h3>
+
+            <p>
+                Monitor office staff accounts and manage
+                staff information.
+            </p>
+
+            <a href="AdminOperations.html">
+                Manage Staff
+            </a>
+
+        </div>
+
+        <div class="card">
+
+            <div class="icon">🔍</div>
+
+            <h3>Claim Verification</h3>
+
+            <p>
+                Review ownership claims and approve or reject
+                student requests.
+            </p>
+
+            <a href="AdminOperations.html">
+                Verify Claims
+            </a>
+
+        </div>
+
+        <div class="card">
+
+            <div class="icon">📦</div>
+
+            <h3>Item Monitoring</h3>
+
+            <p>
+                Monitor received items, their current status
+                and final handover records.
+            </p>
+
+            <a href="ItemInventory.html">
+                Monitor Items
+            </a>
+
+        </div>
+
+        <div class="card">
+
+            <div class="icon">📊</div>
+
+            <h3>Reports & Statistics</h3>
+
+            <p>
+                Review recovery statistics, pending claims
+                and item handover summaries.
+            </p>
+
+            <a href="AdminOperations.html">
+                View Reports
+            </a>
+
+        </div>
+
+        <div class="card">
+
+            <div class="icon">📚</div>
+
+            <h3>Complete Item History</h3>
+
+            <p>
+                Review the lifecycle and activity history
+                of recovered belongings.
+            </p>
+
+            <a href="StaffOperations.html">
+                View History
+            </a>
+
+        </div>
+
+    </section>
+
+    <div class="notice">
+
+        <strong>Administrator Responsibility:</strong>
+        <br>
+
+        Verify every ownership claim carefully before approval.
+        Maintain accurate user records and ensure that every
+        recovered item is properly tracked until final handover.
+
+    </div>
+
+</main>
+
+<footer>
+    © 2026 Campus+ | Campus Property Recovery & Custody Management System
+</footer>
+
+</body>
+</html>

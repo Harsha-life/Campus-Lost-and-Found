@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Office Information | Campus+</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #f2f4fb;
+    color: #263454;
+}
+
+.navbar {
+    background: #111f3c;
+    color: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #35bdf0;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    margin-left: 22px;
+    font-size: 14px;
+}
+
+.container {
+    width: 86%;
+    margin: 40px auto;
+}
+
+.hero {
+    background: linear-gradient(120deg, #263b83, #7446bd);
+    color: white;
+    padding: 45px;
+    border-radius: 16px;
+    margin-bottom: 35px;
+}
+
+.hero h1 {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    color: #e2e7ff;
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+.section-title {
+    font-size: 23px;
+    margin-bottom: 22px;
+    color: #303b78;
+}
+
+.process-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-bottom: 40px;
+}
+
+.process-card {
+    background: white;
+    padding: 25px;
+    border-radius: 13px;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.05);
+    border-bottom: 4px solid #6252d9;
+}
+
+.process-card .icon {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.process-card h3 {
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.process-card p {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.office-box {
+    background: white;
+    padding: 30px;
+    border-radius: 13px;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.05);
+    margin-bottom: 30px;
+}
+
+.office-box h2 {
+    color: #34358f;
+    margin-bottom: 20px;
+}
+
+.office-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.detail {
+    background: #f5f6ff;
+    padding: 18px;
+    border-radius: 9px;
+}
+
+.detail h4 {
+    color: #5145bd;
+    margin-bottom: 8px;
+}
+
+.detail p {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.notice {
+    background: #e8f4ff;
+    border-left: 4px solid #269de0;
+    padding: 20px;
+    border-radius: 8px;
+    color: #31536b;
+    line-height: 1.7;
+    font-size: 14px;
+    margin-bottom: 35px;
+}
+
+footer {
+    background: #111f3c;
+    color: #cbd3e5;
+    text-align: center;
+    padding: 20px;
+    margin-top: 50px;
+    font-size: 13px;
+}
+
+@media(max-width: 800px) {
+    .process-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .office-details {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 550px) {
+    .process-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        width: 92%;
+    }
+
+    .hero {
+        padding: 28px;
+    }
+
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="logo">CAMPUS<span>+</span></div>
+
+    <nav>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="Index.html">Home</a>
+        <a href="Login.html">Logout</a>
+    </nav>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <h1>College Office Information</h1>
+        <p>
+            The college office manages recovered belongings,
+            maintains physical item records, verifies ownership
+            claims and ensures that every item reaches its rightful owner.
+        </p>
+    </section>
+
+    <h2 class="section-title">How the Recovery Process Works</h2>
+
+    <section class="process-grid">
+
+        <div class="process-card">
+            <div class="icon">📦</div>
+            <h3>1. Submit Found Item</h3>
+            <p>
+                A student who finds an item must physically
+                submit it to the college office.
+            </p>
+        </div>
+
+        <div class="process-card">
+            <div class="icon">🧾</div>
+            <h3>2. Office Registration</h3>
+            <p>
+                Office staff inspect the submitted item,
+                record its details and generate an official receipt.
+            </p>
+        </div>
+
+        <div class="process-card">
+            <div class="icon">📢</div>
+            <h3>3. Item Announcement</h3>
+            <p>
+                Office staff announce recovered items through
+                the college microphone and notice board.
+            </p>
+        </div>
+
+        <div class="process-card">
+            <div class="icon">📝</div>
+            <h3>4. Ownership Claim</h3>
+            <p>
+                Students who identify their belongings can
+                submit an ownership claim through the application.
+            </p>
+        </div>
+
+        <div class="process-card">
+            <div class="icon">🔍</div>
+            <h3>5. Ownership Verification</h3>
+            <p>
+                The administrator checks the submitted claim
+                and verifies ownership details before approval.
+            </p>
+        </div>
+
+        <div class="process-card">
+            <div class="icon">🤝</div>
+            <h3>6. Final Handover</h3>
+            <p>
+                Office staff hand over the approved item
+                and record the owner's confirmation.
+            </p>
+        </div>
+
+    </section>
+
+    <section class="office-box">
+
+        <h2>College Office Details</h2>
+
+        <div class="office-details">
+
+            <div class="detail">
+                <h4>🏢 Office Location</h4>
+                <p>College Administrative Office</p>
+            </div>
+
+            <div class="detail">
+                <h4>🕒 Office Working Hours</h4>
+                <p>Contact the college administration for current timings.</p>
+            </div>
+
+            <div class="detail">
+                <h4>📋 Services Available</h4>
+                <p>Item Receiving, Receipt Generation, Claim Verification and Item Handover.</p>
+            </div>
+
+            <div class="detail">
+                <h4>📢 Announcement Method</h4>
+                <p>College Microphone and Notice Board.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <div class="notice">
+        <strong>Important Instructions:</strong><br>
+        1. Always submit found belongings to the college office.<br>
+        2. Keep the receiving receipt safely.<br>
+        3. Provide accurate information when claiming an item.<br>
+        4. Collect belongings only after ownership approval.<br>
+        5. Confirm receipt of the item during the final handover.
+    </div>
+
+</main>
+
+<footer>
+    © 2026 Campus+ | Campus Property Recovery & Custody Management System
+</footer>
+
+</body>
+</html>

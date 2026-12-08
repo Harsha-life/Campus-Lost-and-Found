@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Report Found Item | Campus+</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #f2f4fb;
+    color: #263454;
+}
+
+.navbar {
+    background: #111f3c;
+    color: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #35bdf0;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    margin-left: 22px;
+    font-size: 14px;
+}
+
+.container {
+    width: 750px;
+    max-width: 92%;
+    margin: 45px auto;
+    background: white;
+    padding: 38px;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+}
+
+.heading {
+    margin-bottom: 28px;
+}
+
+.heading h1 {
+    color: #34358f;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.heading p {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.notice {
+    background: #e8f8ef;
+    border-left: 4px solid #24a56a;
+    padding: 16px;
+    border-radius: 7px;
+    margin-bottom: 25px;
+    font-size: 13px;
+    color: #286347;
+    line-height: 1.7;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d8dce8;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+    background: white;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #6252d9;
+    box-shadow: 0 0 6px rgba(98,82,217,0.15);
+}
+
+.form-group textarea {
+    height: 100px;
+    resize: vertical;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(90deg, #16865c, #35b985);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+.submit-btn:hover {
+    opacity: 0.9;
+}
+
+.back-link {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    color: #5546bd;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+footer {
+    background: #111f3c;
+    color: #cbd3e5;
+    text-align: center;
+    padding: 20px;
+    margin-top: 50px;
+    font-size: 13px;
+}
+
+@media(max-width: 600px) {
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .container {
+        padding: 25px;
+    }
+
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="logo">CAMPUS<span>+</span></div>
+
+    <nav>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="index.html">Home</a>
+        <a href="login.html">Logout</a>
+    </nav>
+</header>
+
+<main class="container">
+
+    <div class="heading">
+        <h1>Report a Found Item</h1>
+        <p>Found something on campus? Provide its details to help return it to its rightful owner.</p>
+    </div>
+
+    <div class="notice">
+        <strong>Important Notice:</strong><br>
+        After submitting this report, please hand over the
+        physical item to the college office. Office staff will
+        verify the item and generate an official receiving receipt.
+    </div>
+
+   <form action="reportFound" method="post">
+
+        <div class="form-group">
+            <label>Item Name</label>
+            <input type="text" name="itemName"
+                   placeholder="Example: Black Wallet" required>
+        </div>
+
+        <div class="form-row">
+
+            <div class="form-group">
+                <label>Item Category</label>
+                <select name="categoryId" required>
+                    <option value="">Select Category</option>
+                    <option value="Electronics">Electronics</option>
+                    <option value="Documents">Documents</option>
+                    <option value="Bags">Bags</option>
+                    <option value="Books">Books</option>
+                    <option value="Accessories">Accessories</option>
+                    <option value="Others">Others</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Found Date</label>
+                <input type="date" name="foundDate" required>
+            </div>
+
+        </div>
+
+        <div class="form-group">
+            <label>Found Location</label>
+            <input type="text" name="foundLocation"
+                   placeholder="Example: College Library, Block B" required>
+        </div>
+
+        <div class="form-group">
+            <label>Item Description</label>
+            <textarea name="description"
+                      placeholder="Describe the item, its brand, colour and other details..."
+                      required></textarea>
+        </div>
+
+        <div class="form-group">
+            <label>Item Condition</label>
+            <select name="itemCondition" required>
+                <option value="">Select Item Condition</option>
+                <option value="Excellent">Excellent</option>
+                <option value="Good">Good</option>
+                <option value="Damaged">Damaged</option>
+                <option value="Partially Damaged">Partially Damaged</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Your Contact Phone Number</label>
+            <input type="tel" name="contactPhone"
+                   placeholder="Enter your contact number" required>
+        </div>
+
+        <button type="submit" class="submit-btn">
+            Submit Found Item Report
+        </button>
+
+    </form>
+
+    <a href="dashboard.html" class="back-link">
+        ← Back to Dashboard
+    </a>
+
+</main>
+
+<footer>
+    © 2026 Campus+ | Campus Property Recovery & Custody Management System
+</footer>
+
+</body>
+</html>

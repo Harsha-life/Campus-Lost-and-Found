@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Office Staff Dashboard | Campus+</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #f2f5f8;
+    color: #263454;
+}
+
+/* NAVBAR */
+
+.navbar {
+    background: #10243e;
+    color: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #35bdf0;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    margin-left: 22px;
+    font-size: 14px;
+}
+
+.navbar a:hover {
+    color: #35bdf0;
+}
+
+/* MAIN CONTAINER */
+
+.container {
+    width: 86%;
+    margin: 40px auto;
+}
+
+/* WELCOME SECTION */
+
+.welcome {
+    background: linear-gradient(120deg, #123b50, #078b83);
+    color: white;
+    padding: 38px;
+    border-radius: 15px;
+    margin-bottom: 35px;
+}
+
+.welcome h1 {
+    font-size: 29px;
+    margin-bottom: 12px;
+}
+
+.welcome p {
+    color: #d8f5f1;
+    line-height: 1.7;
+}
+
+/* SUMMARY CARDS */
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+.summary-card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    border-left: 4px solid #159b87;
+}
+
+.summary-card h2 {
+    color: #078b83;
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+
+.summary-card p {
+    color: #777;
+    font-size: 13px;
+}
+
+/* DASHBOARD TITLE */
+
+.section-title {
+    font-size: 23px;
+    margin-bottom: 22px;
+}
+
+/* DASHBOARD GRID */
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+/* DASHBOARD CARD */
+
+.card {
+    background: white;
+    padding: 27px;
+    border-radius: 13px;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.06);
+    border-bottom: 4px solid #159b87;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+}
+
+.icon {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: #777;
+    font-size: 13px;
+    line-height: 1.7;
+    min-height: 65px;
+    margin-bottom: 17px;
+}
+
+.card a {
+    display: inline-block;
+    background: linear-gradient(90deg, #087e83, #16a085);
+    color: white;
+    text-decoration: none;
+    padding: 10px 17px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.card a:hover {
+    opacity: 0.9;
+}
+
+/* RESPONSIBILITY NOTICE */
+
+.notice {
+    background: #e8f8ef;
+    border-left: 4px solid #24a56a;
+    padding: 18px;
+    border-radius: 8px;
+    margin-top: 35px;
+    color: #286347;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* FOOTER */
+
+footer {
+    background: #10243e;
+    color: #cbd3e5;
+    text-align: center;
+    padding: 20px;
+    margin-top: 55px;
+    font-size: 13px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media(max-width: 900px) {
+
+    .dashboard-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .container {
+        width: 92%;
+    }
+
+}
+
+@media(max-width: 600px) {
+
+    .dashboard-grid,
+    .summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        width: 92%;
+    }
+
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .navbar nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .navbar a {
+        margin: 8px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header class="navbar">
+
+    <div class="logo">
+        CAMPUS<span>+</span>
+    </div>
+
+    <nav>
+        <a href="OfficeStaffDashboard.html">Dashboard</a>
+        <a href="Index.html">Home</a>
+        <a href="LogoutServlet">Logout</a>
+    </nav>
+
+</header>
+
+<!-- MAIN CONTENT -->
+
+<main class="container">
+
+    <!-- WELCOME SECTION -->
+
+    <section class="welcome">
+
+        <h1>Welcome, Office Staff!</h1>
+
+        <p>
+            Manage received belongings, maintain item records,
+            announce recovered items, verify ownership claims
+            and complete the final handover process.
+        </p>
+
+    </section>
+
+    <!-- SUMMARY SECTION -->
+
+    <section class="summary-grid">
+
+        <div class="summary-card">
+            <h2>--</h2>
+            <p>Total Items Received</p>
+        </div>
+
+        <div class="summary-card">
+            <h2>--</h2>
+            <p>Pending Announcements</p>
+        </div>
+
+        <div class="summary-card">
+            <h2>--</h2>
+            <p>Pending Handovers</p>
+        </div>
+
+    </section>
+
+    <!-- MANAGEMENT SERVICES -->
+
+    <h2 class="section-title">
+        Office Management Services
+    </h2>
+
+    <section class="dashboard-grid">
+
+        <!-- RECEIVE ITEM -->
+
+        <div class="card">
+
+            <div class="icon">📦</div>
+
+            <h3>Receive Found Items</h3>
+
+            <p>
+                Record the physical belongings submitted by
+                students to the college office.
+            </p>
+
+            <a href="ReceiveItem.html">Receive Item</a>
+
+        </div>
+
+        <!-- GENERATE RECEIPT -->
+
+        <div class="card">
+
+            <div class="icon">🧾</div>
+
+            <h3>Generate Receipt</h3>
+
+            <p>
+                Create an official receiving receipt for every
+                accepted found item.
+            </p>
+
+            <a href="ReceiveItem.html">Generate Receipt</a>
+
+        </div>
+
+        <!-- INVENTORY -->
+
+        <div class="card">
+
+            <div class="icon">📋</div>
+
+            <h3>Item Inventory</h3>
+
+            <p>
+                View and manage the physical items currently
+                maintained by the office.
+            </p>
+
+            <a href="ItemInventoryServlet">View Inventory</a>
+
+        </div>
+
+        <!-- ANNOUNCEMENTS -->
+
+        <div class="card">
+
+            <div class="icon">📢</div>
+
+            <h3>Manage Announcements</h3>
+
+            <p>
+                Record microphone and notice board announcements
+                about recovered belongings.
+            </p>
+
+            <a href="StaffOperationsServlet">Manage Announcements</a>
+
+        </div>
+
+        <!-- OWNERSHIP CLAIMS -->
+
+        <div class="card">
+
+            <div class="icon">🔍</div>
+
+            <h3>Ownership Claims</h3>
+
+            <p>
+                View student ownership claims and coordinate
+                with the administrator.
+            </p>
+
+            <a href="StaffOperationsServlet">View Claims</a>
+
+        </div>
+
+        <!-- ITEM HANDOVER -->
+
+        <div class="card">
+
+            <div class="icon">🤝</div>
+
+            <h3>Item Handover</h3>
+
+            <p>
+                Record approved item handovers and
+                student confirmation.
+            </p>
+
+            <a href="StaffOperationsServlet">Manage Handover</a>
+
+        </div>
+
+        <!-- ITEM HISTORY -->
+
+        <div class="card">
+
+            <div class="icon">📚</div>
+
+            <h3>Item History</h3>
+
+            <p>
+                Track the complete activity history of
+                received and recovered belongings.
+            </p>
+
+            <a href="StaffOperationsServlet">View History</a>
+
+        </div>
+
+    </section>
+
+    <!-- RESPONSIBILITY NOTICE -->
+
+    <div class="notice">
+
+        <strong>Office Staff Responsibility:</strong>
+        <br>
+
+        Every physically received item must be inspected,
+        recorded and stored safely. Generate a receiving
+        receipt and maintain proper records until the
+        final handover.
+
+    </div>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+
+    © 2026 Campus+ |
+    Campus Property Recovery & Custody Management System
+
+</footer>
+
+</body>
+</html>

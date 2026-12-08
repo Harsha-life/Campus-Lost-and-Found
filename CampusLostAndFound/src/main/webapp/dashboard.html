@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Dashboard | Campus+</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #f3f5fb;
+    color: #263454;
+}
+
+.navbar {
+    background: #111f3c;
+    color: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #35bdf0;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 14px;
+}
+
+.navbar a:hover {
+    color: #35bdf0;
+}
+
+.container {
+    width: 86%;
+    margin: 40px auto;
+}
+
+.welcome {
+    background: linear-gradient(120deg, #263b83, #7446bd);
+    color: white;
+    padding: 40px;
+    border-radius: 16px;
+    margin-bottom: 35px;
+}
+
+.welcome h1 {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.welcome p {
+    color: #e2e7ff;
+    line-height: 1.7;
+}
+
+.section-title {
+    font-size: 23px;
+    margin-bottom: 22px;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.card {
+    background: white;
+    padding: 28px;
+    border-radius: 14px;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.06);
+    transition: 0.3s;
+    border-bottom: 4px solid #6252d9;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+}
+
+.icon {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    margin-bottom: 10px;
+    font-size: 19px;
+}
+
+.card p {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.6;
+    min-height: 45px;
+    margin-bottom: 20px;
+}
+
+.card a {
+    display: inline-block;
+    text-decoration: none;
+    background: #5145bd;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.card a:hover {
+    background: #352b91;
+}
+
+.notice {
+    background: #e7f5ff;
+    border-left: 5px solid #2499dc;
+    padding: 20px;
+    border-radius: 8px;
+    margin-top: 35px;
+    color: #31536b;
+    line-height: 1.6;
+}
+
+footer {
+    background: #111f3c;
+    color: #cbd3e5;
+    text-align: center;
+    padding: 20px;
+    margin-top: 55px;
+    font-size: 13px;
+}
+
+@media(max-width: 850px) {
+    .dashboard-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
+
+@media(max-width: 550px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        width: 92%;
+    }
+
+    .welcome {
+        padding: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="logo">CAMPUS<span>+</span></div>
+
+    <nav>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="index.html">Home</a>
+        <a href="LogoutServlet">Logout</a>
+    </nav>
+</header>
+
+<main class="container">
+
+    <section class="welcome">
+        <h1>Welcome to Your Dashboard!</h1>
+        <p>
+            Manage your lost and found reports, explore recovered
+            belongings and track your ownership claims.
+            Your campus, your belongings, our responsibility.
+        </p>
+    </section>
+
+    <h2 class="section-title">Student Services</h2>
+
+    <section class="dashboard-grid">
+
+        <div class="card">
+            <div class="icon">🔍</div>
+            <h3>Report Lost Item</h3>
+            <p>Report an item that you have lost on your college campus.</p>
+            <a href="ReportLost.html">Report Now</a>
+        </div>
+
+        <div class="card">
+            <div class="icon">📦</div>
+            <h3>Report Found Item</h3>
+            <p>Inform the college office about an item you have found.</p>
+            <a href="ReportFound.html">Report Now</a>
+        </div>
+
+        <div class="card">
+            <div class="icon">🛍️</div>
+            <h3>Browse Found Items</h3>
+            <p>Explore items reported and received by the college office.</p>
+            <a href="ViewFoundItems.html">Browse Found Items</a>
+        </div>
+
+        <div class="card">
+            <div class="icon">📋</div>
+            <h3>My Lost Reports</h3>
+            <p>View and track the status of your lost item reports.</p>
+            <a href="myLostReports.html">View Reports</a>
+        </div>
+
+        <div class="card">
+            <div class="icon">📝</div>
+            <h3>My Ownership Claims</h3>
+            <p>Check the verification status of your item ownership claims.</p>
+            <a href="MyClaimsServlet">View Claims</a>
+        </div>
+
+        <div class="card">
+            <div class="icon">🏢</div>
+            <h3>Office Information</h3>
+            <p>Learn how to submit and collect recovered belongings.</p>
+            <a href="OfficeInformation.html">View Details</a>
+        </div>
+
+    </section>
+
+    <div class="notice">
+        <strong>Important Notice:</strong><br>
+        If you find someone else's belongings, please submit the
+        item to the college office. The office staff will record
+        the item and manage the ownership verification process.
+    </div>
+
+</main>
+
+<footer>
+    © 2026 Campus+ | Campus Property Recovery & Custody Management System
+</footer>
+
+</body>
+</html>

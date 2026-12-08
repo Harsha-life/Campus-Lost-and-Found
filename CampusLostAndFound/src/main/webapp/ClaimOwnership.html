@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claim Ownership | Campus+</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #f2f4fb;
+    color: #263454;
+}
+
+.navbar {
+    background: #111f3c;
+    color: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #35bdf0;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    margin-left: 22px;
+    font-size: 14px;
+}
+
+.container {
+    width: 700px;
+    max-width: 92%;
+    margin: 45px auto;
+    background: white;
+    padding: 38px;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+}
+
+.heading {
+    margin-bottom: 25px;
+}
+
+.heading h1 {
+    color: #34358f;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.heading p {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.notice {
+    background: #eaf5ff;
+    border-left: 4px solid #269de0;
+    padding: 16px;
+    border-radius: 7px;
+    margin-bottom: 25px;
+    font-size: 13px;
+    color: #31536b;
+    line-height: 1.7;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d8dce8;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #6252d9;
+    box-shadow: 0 0 6px rgba(98,82,217,0.15);
+}
+
+.form-group textarea {
+    height: 130px;
+    resize: vertical;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(90deg, #3949ab, #7950d5);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+.submit-btn:hover {
+    opacity: 0.9;
+}
+
+.back-link {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    color: #5546bd;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+footer {
+    background: #111f3c;
+    color: #cbd3e5;
+    text-align: center;
+    padding: 20px;
+    margin-top: 50px;
+    font-size: 13px;
+}
+
+@media(max-width: 600px) {
+    .container {
+        padding: 25px;
+    }
+
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <div class="logo">CAMPUS<span>+</span></div>
+
+    <nav>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="index.html">Home</a>
+        <a href="login.html">Logout</a>
+    </nav>
+
+</header>
+
+<main class="container">
+
+    <section class="heading">
+
+        <h1>Claim Item Ownership</h1>
+
+        <p>
+            If you identify your belonging in the found items list,
+            submit your ownership claim with accurate details.
+        </p>
+
+    </section>
+
+    <div class="notice">
+
+        <strong>Important Notice:</strong><br>
+
+        Your claim will be reviewed by the college administrator.
+        Please provide sufficient details to prove that the item
+        belongs to you. Item handover will happen only after approval.
+
+    </div>
+
+    <form action="ClaimOwnershipServlet" method="post">
+
+        <div class="form-group">
+
+            <label>Found Item ID</label>
+
+            <input type="number"
+                   id="foundId"
+                   name="foundId"
+                   placeholder="Enter the Found Item ID"
+                   min="1"
+                   required>
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Ownership Description / Proof</label>
+
+            <textarea name="claimDescription"
+                      placeholder="Describe the identifying details that prove this item belongs to you..."
+                      maxlength="105"
+                      required></textarea>
+
+        </div>
+
+        <button type="submit" class="submit-btn">
+            Submit Ownership Claim
+        </button>
+
+    </form>
+
+    <a href="viewFoundItems" class="back-link">
+        ← Back to Found Items
+    </a>
+
+</main>
+
+<footer>
+    © 2026 Campus+ | Campus Property Recovery & Custody Management System
+</footer>
+
+<script>
+
+// Get Found Item ID from URL
+const params = new URLSearchParams(window.location.search);
+
+const foundId = params.get("foundId");
+
+// Automatically populate Found Item ID
+if (foundId) {
+    document.getElementById("foundId").value = foundId;
+}
+
+</script>
+
+</body>
+</html>

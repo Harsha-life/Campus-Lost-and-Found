@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Ownership Claims | Campus+</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #f2f4fb;
+    color: #263454;
+}
+
+.navbar {
+    background: #111f3c;
+    color: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #35bdf0;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    margin-left: 22px;
+    font-size: 14px;
+}
+
+.container {
+    width: 88%;
+    margin: 40px auto;
+}
+
+.heading {
+    margin-bottom: 30px;
+}
+
+.heading h1 {
+    color: #34358f;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.heading p {
+    color: #777;
+    line-height: 1.6;
+}
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.summary-card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    border-left: 4px solid #6252d9;
+}
+
+.summary-card h3 {
+    font-size: 27px;
+    color: #5145bd;
+    margin-bottom: 5px;
+}
+
+.summary-card p {
+    color: #777;
+    font-size: 13px;
+}
+
+.table-container {
+    background: white;
+    padding: 25px;
+    border-radius: 13px;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.05);
+    overflow-x: auto;
+}
+
+.table-container h2 {
+    margin-bottom: 22px;
+    font-size: 21px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 850px;
+}
+
+th {
+    background: #283b83;
+    color: white;
+    padding: 15px;
+    text-align: left;
+    font-size: 13px;
+}
+
+td {
+    padding: 16px 15px;
+    border-bottom: 1px solid #eee;
+    font-size: 13px;
+    color: #555;
+}
+
+tr:hover {
+    background: #f8f8ff;
+}
+
+.status {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.pending {
+    background: #fff3cd;
+    color: #9a7100;
+}
+
+.approved {
+    background: #d9f5e5;
+    color: #198754;
+}
+
+.rejected {
+    background: #ffe0e0;
+    color: #c62828;
+}
+
+.view-btn {
+    background: #5145bd;
+    color: white;
+    text-decoration: none;
+    padding: 8px 13px;
+    border-radius: 6px;
+    font-size: 12px;
+    display: inline-block;
+}
+
+.view-btn:hover {
+    background: #352b91;
+}
+
+.notice {
+    margin-top: 25px;
+    background: #eaf5ff;
+    border-left: 4px solid #269de0;
+    padding: 17px;
+    border-radius: 7px;
+    color: #31536b;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+footer {
+    background: #111f3c;
+    color: #cbd3e5;
+    text-align: center;
+    padding: 20px;
+    margin-top: 55px;
+    font-size: 13px;
+}
+
+@media(max-width: 700px) {
+    .summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        width: 93%;
+    }
+
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="logo">CAMPUS<span>+</span></div>
+
+    <nav>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="Index.html">Home</a>
+        <a href="Login.html">Logout</a>
+    </nav>
+</header>
+
+<main class="container">
+
+    <section class="heading">
+        <h1>My Ownership Claims</h1>
+        <p>Track the verification progress of your claims for found belongings.</p>
+    </section>
+
+    <section class="summary-grid">
+
+        <div class="summary-card">
+            <h3>03</h3>
+            <p>Total Claims Submitted</p>
+        </div>
+
+        <div class="summary-card">
+            <h3>01</h3>
+            <p>Pending Verification</p>
+        </div>
+
+        <div class="summary-card">
+            <h3>01</h3>
+            <p>Approved Claims</p>
+        </div>
+
+    </section>
+
+    <section class="table-container">
+
+        <h2>Ownership Claim History</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Claim ID</th>
+                    <th>Item Name</th>
+                    <th>Claim Date</th>
+                    <th>Found Location</th>
+                    <th>Status</th>
+                    <th>Admin Remarks</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>CL001</td>
+                    <td>Samsung Mobile</td>
+                    <td>21-11-2026</td>
+                    <td>College Library</td>
+                    <td><span class="status pending">PENDING</span></td>
+                    <td>Verification in progress</td>
+                    <td><a href="#" class="view-btn">View</a></td>
+                </tr>
+
+                <tr>
+                    <td>CL002</td>
+                    <td>Blue College Backpack</td>
+                    <td>22-11-2026</td>
+                    <td>Classroom Block A</td>
+                    <td><span class="status approved">APPROVED</span></td>
+                    <td>Ownership verified</td>
+                    <td><a href="#" class="view-btn">View</a></td>
+                </tr>
+
+                <tr>
+                    <td>CL003</td>
+                    <td>Programming Textbook</td>
+                    <td>24-11-2026</td>
+                    <td>Computer Lab</td>
+                    <td><span class="status rejected">REJECTED</span></td>
+                    <td>Insufficient ownership proof</td>
+                    <td><a href="#" class="view-btn">View</a></td>
+                </tr>
+
+            </tbody>
+        </table>
+
+    </section>
+
+    <div class="notice">
+        <strong>Important:</strong><br>
+        Submitting an ownership claim does not guarantee item handover.
+        The college administrator will verify your ownership details.
+        Once approved, visit the college office to complete the handover process.
+    </div>
+
+</main>
+
+<footer>
+    © 2026 Campus+ | Campus Property Recovery & Custody Management System
+</footer>
+
+</body>
+</html>

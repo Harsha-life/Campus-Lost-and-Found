@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Report Lost Item | Campus+</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #f2f4fb;
+    color: #263454;
+}
+
+.navbar {
+    background: #111f3c;
+    color: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #35bdf0;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    margin-left: 22px;
+    font-size: 14px;
+}
+
+.container {
+    width: 750px;
+    max-width: 92%;
+    margin: 45px auto;
+    background: white;
+    padding: 38px;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+}
+
+.heading {
+    margin-bottom: 28px;
+}
+
+.heading h1 {
+    color: #34358f;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.heading p {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d8dce8;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+    background: #fff;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #6252d9;
+    box-shadow: 0 0 6px rgba(98,82,217,0.15);
+}
+
+.form-group textarea {
+    height: 100px;
+    resize: vertical;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(90deg, #3949ab, #7950d5);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+.submit-btn:hover {
+    opacity: 0.9;
+}
+
+.back-link {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    color: #5546bd;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.notice {
+    background: #eaf5ff;
+    border-left: 4px solid #279de0;
+    padding: 15px;
+    border-radius: 7px;
+    margin-bottom: 25px;
+    font-size: 13px;
+    color: #31536b;
+    line-height: 1.6;
+}
+
+footer {
+    background: #111f3c;
+    color: #cbd3e5;
+    text-align: center;
+    padding: 20px;
+    margin-top: 50px;
+    font-size: 13px;
+}
+
+@media(max-width: 600px) {
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .container {
+        padding: 25px;
+    }
+
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="logo">CAMPUS<span>+</span></div>
+
+    <nav>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="index.html">Home</a>
+        <a href="login.html">Logout</a>
+    </nav>
+</header>
+
+<main class="container">
+
+    <div class="heading">
+        <h1>Report a Lost Item</h1>
+        <p>Provide the details of your lost belonging to help the college office identify and recover it.</p>
+    </div>
+
+    <div class="notice">
+        <strong>Important:</strong>
+        Please provide accurate information about your lost item.
+        The college office will use these details to identify matching found items.
+    </div>
+
+    <form action="reportLost" method="post">
+
+        <div class="form-group">
+            <label>Item Name</label>
+            <input type="text" name="itemName"
+                   placeholder="Example: Samsung Mobile Phone" required>
+        </div>
+
+        <div class="form-row">
+
+            <div class="form-group">
+                <label>Item Category</label>
+                <select name="categoryId" required>
+                    <option value="">Select Category</option>
+                    <option value="1">Electronics</option>
+                    <option value="2">Documents</option>
+                    <option value="3">Bags</option>
+                    <option value="4">Books</option>
+                    <option value="5">Accessories</option>
+                    <option value="6">Others</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Lost Date</label>
+                <input type="date" name="lostDate" required>
+            </div>
+
+        </div>
+
+        <div class="form-group">
+            <label>Last Seen Location</label>
+            <input type="text" name="lostLocation"
+                   placeholder="Example: College Library, Block A" required>
+        </div>
+
+        <div class="form-group">
+            <label>Item Description</label>
+            <textarea name="description"
+                      placeholder="Describe the colour, brand, model and other details..."
+                      required></textarea>
+        </div>
+
+        <div class="form-group">
+            <label>Identifying Features</label>
+            <textarea name="identifyingFeatures"
+                      placeholder="Example: Black cover, scratch on the back, name sticker..."></textarea>
+        </div>
+
+        <div class="form-group">
+            <label>Contact Phone Number</label>
+            <input type="tel" name="contactPhone"
+                   placeholder="Enter your contact number" required>
+        </div>
+
+        <button type="submit" class="submit-btn">
+            Submit Lost Item Report
+        </button>
+
+    </form>
+
+    <a href="dashboard.html" class="back-link">
+        ← Back to Dashboard
+    </a>
+
+</main>
+
+<footer>
+    © 2026 Campus+ | Campus Property Recovery & Custody Management System
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Campus+ | Campus Property Recovery</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f4f6fb;
+    color: #172b4d;
+}
+
+/* NAVIGATION */
+
+nav {
+    width: 100%;
+    height: 75px;
+    background: #101f3d;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 10%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    color: white;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #32bdf0;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #32bdf0;
+}
+
+/* HOME SECTION */
+
+.hero {
+    min-height: 480px;
+    background: linear-gradient(110deg, #10213f, #164c60);
+    display: flex;
+    align-items: center;
+    padding: 80px 10%;
+    color: white;
+}
+
+.hero-content {
+    max-width: 700px;
+}
+
+.hero h1 {
+    font-size: 44px;
+    line-height: 1.35;
+    margin-bottom: 22px;
+}
+
+.hero h1 span {
+    color: #32bdf0;
+}
+
+.hero p {
+    font-size: 17px;
+    line-height: 1.8;
+    color: #e0e8f4;
+    margin-bottom: 30px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 16px;
+}
+
+.primary-btn,
+.secondary-btn {
+    display: inline-block;
+    padding: 14px 26px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.primary-btn {
+    background: #32bdf0;
+    color: #10213f;
+}
+
+.primary-btn:hover {
+    background: #19a8dc;
+}
+
+.secondary-btn {
+    border: 1px solid white;
+    color: white;
+}
+
+.secondary-btn:hover {
+    background: white;
+    color: #10213f;
+}
+
+/* COMMON SECTION */
+
+section {
+    scroll-margin-top: 75px;
+}
+
+.section-heading {
+    text-align: center;
+    font-size: 30px;
+    margin-bottom: 20px;
+    color: #14294c;
+}
+
+.section-description {
+    text-align: center;
+    color: #718096;
+    line-height: 1.8;
+    max-width: 750px;
+    margin: auto;
+}
+
+/* ABOUT SECTION */
+
+.about {
+    padding: 65px 10%;
+    background: #f4f6fb;
+}
+
+.about-content {
+    margin-top: 25px;
+}
+
+/* HOW IT WORKS */
+
+.how-it-works {
+    padding: 70px 10%;
+    background: white;
+}
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+    margin-top: 45px;
+}
+
+.step-card {
+    background: #f4f6fb;
+    padding: 30px 20px;
+    border-radius: 12px;
+    text-align: center;
+    border-bottom: 4px solid #32bdf0;
+    transition: 0.3s;
+}
+
+.step-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+.step-number {
+    width: 45px;
+    height: 45px;
+    background: #14294c;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 18px;
+    font-weight: bold;
+}
+
+.step-card h3 {
+    margin-bottom: 12px;
+    color: #14294c;
+}
+
+.step-card p {
+    color: #718096;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* FEATURES */
+
+.features {
+    padding: 70px 10%;
+    background: #f4f6fb;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-top: 40px;
+}
+
+.feature-card {
+    background: white;
+    padding: 28px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.feature-card h3 {
+    color: #14294c;
+    margin-bottom: 12px;
+}
+
+.feature-card p {
+    color: #718096;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* CALL TO ACTION */
+
+.cta {
+    background: linear-gradient(110deg, #10213f, #164c60);
+    color: white;
+    text-align: center;
+    padding: 65px 20px;
+}
+
+.cta h2 {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.cta p {
+    color: #e0e8f4;
+    margin-bottom: 25px;
+    line-height: 1.7;
+}
+
+/* FOOTER */
+
+footer {
+    background: #101f3d;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    font-size: 13px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 900px) {
+
+    nav {
+        padding: 0 5%;
+    }
+
+    .steps {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .feature-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media(max-width: 600px) {
+
+    nav {
+        height: auto;
+        padding: 20px;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 16px;
+    }
+
+    .hero {
+        padding: 65px 7%;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+    }
+
+    .steps,
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav>
+
+    <div class="logo">
+        CAMPUS<span>+</span>
+    </div>
+
+    <div class="nav-links">
+
+        <a href="#home">Home</a>
+
+        <a href="#about">About</a>
+
+        <a href="#how-it-works">How It Works</a>
+
+        <a href="login.html">Login</a>
+
+        <a href="register.html">Register</a>
+
+    </div>
+
+</nav>
+
+<!-- HOME -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <h1>
+            Lost Something?
+            <span>Let's Find It Together.</span>
+        </h1>
+
+        <p>
+            A smart campus property recovery and management system
+            that connects students with their lost belongings
+            through a simple and organized process.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="register.html" class="primary-btn">
+                Get Started
+            </a>
+
+            <a href="#how-it-works" class="secondary-btn">
+                Explore More
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+
+    <h2 class="section-heading">
+        About Our Platform
+    </h2>
+
+    <div class="about-content">
+
+        <p class="section-description">
+            Campus Lost & Found helps students report lost items,
+            register found belongings and track their recovery.
+            The college office manages physical item receiving,
+            announcements, ownership verification and final handover.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- HOW IT WORKS -->
+
+<section class="how-it-works" id="how-it-works">
+
+    <h2 class="section-heading">
+        How It Works
+    </h2>
+
+    <p class="section-description">
+        Our platform provides a simple and organized process
+        to recover lost belongings within the campus.
+    </p>
+
+    <div class="steps">
+
+        <div class="step-card">
+
+            <div class="step-number">01</div>
+
+            <h3>Register</h3>
+
+            <p>
+                Create your student account to access
+                the Campus+ platform.
+            </p>
+
+        </div>
+
+        <div class="step-card">
+
+            <div class="step-number">02</div>
+
+            <h3>Report</h3>
+
+            <p>
+                Report lost belongings or register
+                items found on campus.
+            </p>
+
+        </div>
+
+        <div class="step-card">
+
+            <div class="step-number">03</div>
+
+            <h3>Verify</h3>
+
+            <p>
+                Submit an ownership claim and wait
+                for verification by the administrator.
+            </p>
+
+        </div>
+
+        <div class="step-card">
+
+            <div class="step-number">04</div>
+
+            <h3>Recover</h3>
+
+            <p>
+                Collect your belongings from the
+                college office after approval.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FEATURES -->
+
+<section class="features">
+
+    <h2 class="section-heading">
+        Our Platform Features
+    </h2>
+
+    <p class="section-description">
+        Organized facilities for students, office staff
+        and administrators.
+    </p>
+
+    <div class="feature-grid">
+
+        <div class="feature-card">
+
+            <h3>Lost Item Reporting</h3>
+
+            <p>
+                Students can report missing belongings
+                with item details and location.
+            </p>
+
+        </div>
+
+        <div class="feature-card">
+
+            <h3>Found Item Management</h3>
+
+            <p>
+                Found belongings can be registered
+                and tracked by the college office.
+            </p>
+
+        </div>
+
+        <div class="feature-card">
+
+            <h3>Ownership Verification</h3>
+
+            <p>
+                Administrators can review and verify
+                ownership claims.
+            </p>
+
+        </div>
+
+        <div class="feature-card">
+
+            <h3>Office Inventory</h3>
+
+            <p>
+                Office staff can maintain records
+                of received items and receipts.
+            </p>
+
+        </div>
+
+        <div class="feature-card">
+
+            <h3>Announcements</h3>
+
+            <p>
+                Track announcements made about
+                found belongings.
+            </p>
+
+        </div>
+
+        <div class="feature-card">
+
+            <h3>Item Handover</h3>
+
+            <p>
+                Maintain records of approved
+                item collection and handover.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CALL TO ACTION -->
+
+<section class="cta">
+
+    <h2>Ready to Recover Your Belongings?</h2>
+
+    <p>
+        Join Campus+ and make campus property recovery
+        easier and more organized.
+    </p>
+
+    <a href="register.html" class="primary-btn">
+        Create Your Account
+    </a>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>
+        © 2026 Campus+ | Campus Property Recovery
+        and Custody Management System
+    </p>
+
+</footer>
+
+</body>
+</html>

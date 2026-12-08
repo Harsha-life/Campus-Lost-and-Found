@@ -1,0 +1,456 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Browse Found Items | Campus+</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #f2f4fb;
+    color: #263454;
+}
+
+.navbar {
+    background: #111f3c;
+    color: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #35bdf0;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    margin-left: 22px;
+    font-size: 14px;
+}
+
+.navbar a:hover {
+    color: #35bdf0;
+}
+
+.container {
+    width: 86%;
+    margin: 40px auto;
+}
+
+.heading {
+    margin-bottom: 30px;
+}
+
+.heading h1 {
+    color: #34358f;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.heading p {
+    color: #777;
+    line-height: 1.6;
+}
+
+.notice {
+    background: #e8f4ff;
+    border-left: 4px solid #269de0;
+    padding: 17px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+    color: #31536b;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* SEARCH BOX */
+
+.search-box {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.search-box input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid #d8dce8;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+}
+
+.search-box input:focus {
+    border-color: #6252d9;
+}
+
+.search-box button {
+    padding: 14px 25px;
+    border: none;
+    border-radius: 8px;
+    background: #6252d9;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.search-box button:hover {
+    background: #352b91;
+}
+
+.section-title {
+    font-size: 22px;
+    margin-bottom: 22px;
+}
+
+.items-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.item-card {
+    background: white;
+    border-radius: 13px;
+    overflow: hidden;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.06);
+    transition: 0.3s;
+}
+
+.item-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+}
+
+.item-image {
+    height: 145px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 65px;
+    background: linear-gradient(135deg, #e4e8ff, #eee5ff);
+}
+
+.item-details {
+    padding: 22px;
+}
+
+.item-details h3 {
+    font-size: 19px;
+    margin-bottom: 12px;
+    color: #303b78;
+}
+
+.item-details p {
+    font-size: 13px;
+    color: #777;
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
+
+.status {
+    display: inline-block;
+    background: #e2f7ec;
+    color: #198754;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    margin: 5px 0 15px;
+}
+
+.claim-btn {
+    display: block;
+    text-align: center;
+    background: linear-gradient(90deg, #3949ab, #7950d5);
+    color: white;
+    text-decoration: none;
+    padding: 12px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.claim-btn:hover {
+    opacity: 0.9;
+}
+
+footer {
+    background: #111f3c;
+    color: #cbd3e5;
+    text-align: center;
+    padding: 20px;
+    margin-top: 55px;
+    font-size: 13px;
+}
+
+@media(max-width: 900px) {
+    .items-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 600px) {
+    .items-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        width: 92%;
+    }
+
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .search-box {
+        flex-direction: column;
+    }
+
+    .search-box input,
+    .search-box button {
+        width: 100%;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <div class="logo">CAMPUS<span>+</span></div>
+
+    <nav>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="index.html">Home</a>
+        <a href="login.html">Logout</a>
+    </nav>
+
+</header>
+
+<main class="container">
+
+    <section class="heading">
+
+        <h1>Browse Found Items</h1>
+
+        <p>
+            Explore the belongings submitted to the college office
+            and find your missing item.
+        </p>
+
+    </section>
+
+    <div class="notice">
+
+        <strong>Important Notice:</strong>
+
+        Items displayed here are managed by the college office.
+        If you identify your belonging, submit an ownership claim.
+        The office will verify your claim before handing over the item.
+
+    </div>
+
+    <!-- SEARCH FORM -->
+
+    <form action="viewFoundItems" method="get" class="search-box">
+
+        <input
+            type="text"
+            name="searchItem"
+            placeholder="Search by item name, category or location..."
+        >
+
+        <button type="submit">🔍 Search</button>
+
+    </form>
+
+    <h2 class="section-title">Recently Found Items</h2>
+
+    <section class="items-grid">
+
+        <div class="item-card">
+
+            <div class="item-image">📱</div>
+
+            <div class="item-details">
+
+                <h3>Samsung Mobile Phone</h3>
+
+                <p><strong>Category:</strong> Electronics</p>
+                <p><strong>Location:</strong> College Library</p>
+                <p><strong>Found Date:</strong> 20-11-2026</p>
+
+                <p>Black Samsung mobile phone with a protective cover.</p>
+
+                <span class="status">Available</span>
+
+                <a href="ClaimOwnership.html" class="claim-btn">
+                    Claim Ownership
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="item-card">
+
+            <div class="item-image">🎒</div>
+
+            <div class="item-details">
+
+                <h3>Blue College Backpack</h3>
+
+                <p><strong>Category:</strong> Bags</p>
+                <p><strong>Location:</strong> Classroom Block A</p>
+                <p><strong>Found Date:</strong> 21-11-2026</p>
+
+                <p>Blue backpack containing a few notebooks.</p>
+
+                <span class="status">Available</span>
+
+                <a href="claims.html" class="claim-btn">
+                    Claim Ownership
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="item-card">
+
+            <div class="item-image">📘</div>
+
+            <div class="item-details">
+
+                <h3>Programming Textbook</h3>
+
+                <p><strong>Category:</strong> Books</p>
+                <p><strong>Location:</strong> Computer Lab</p>
+                <p><strong>Found Date:</strong> 22-11-2026</p>
+
+                <p>Java programming textbook with a blue cover.</p>
+
+                <span class="status">Available</span>
+
+                <a href="claims.html" class="claim-btn">
+                    Claim Ownership
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="item-card">
+
+            <div class="item-image">⌚</div>
+
+            <div class="item-details">
+
+                <h3>Wrist Watch</h3>
+
+                <p><strong>Category:</strong> Accessories</p>
+                <p><strong>Location:</strong> College Canteen</p>
+                <p><strong>Found Date:</strong> 23-11-2026</p>
+
+                <p>Black wrist watch with a leather strap.</p>
+
+                <span class="status">Available</span>
+
+                <a href="claims.html" class="claim-btn">
+                    Claim Ownership
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="item-card">
+
+            <div class="item-image">👛</div>
+
+            <div class="item-details">
+
+                <h3>Brown Wallet</h3>
+
+                <p><strong>Category:</strong> Accessories</p>
+                <p><strong>Location:</strong> Main Auditorium</p>
+                <p><strong>Found Date:</strong> 24-11-2026</p>
+
+                <p>Brown leather wallet with multiple card slots.</p>
+
+                <span class="status">Available</span>
+
+                <a href="claims.html" class="claim-btn">
+                    Claim Ownership
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="item-card">
+
+            <div class="item-image">📄</div>
+
+            <div class="item-details">
+
+                <h3>College ID Card</h3>
+
+                <p><strong>Category:</strong> Documents</p>
+                <p><strong>Location:</strong> College Entrance</p>
+                <p><strong>Found Date:</strong> 25-11-2026</p>
+
+                <p>A student identity card submitted to the office.</p>
+
+                <span class="status">Available</span>
+
+                <a href="claims.html" class="claim-btn">
+                    Claim Ownership
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+
+    © 2026 Campus+ | Campus Property Recovery & Custody Management System
+
+</footer>
+
+</body>
+</html>

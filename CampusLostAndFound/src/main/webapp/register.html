@@ -1,0 +1,253 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Student Registration | Campus+</title>
+
+<style>
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+body {
+	font-family: Arial, sans-serif;
+	min-height: 100vh;
+	background: linear-gradient(135deg, #667eea, #764ba2, #9b59b6);
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	padding: 35px 15px;
+}
+
+/* Registration Card */
+.register-container {
+	width: 100%;
+	max-width: 850px;
+	background: white;
+	display: flex;
+	border-radius: 18px;
+	overflow: hidden;
+	box-shadow: 0 15px 45px rgba(0, 0, 0, 0.2);
+}
+
+/* Left Section */
+.left-section {
+	width: 38%;
+	background: linear-gradient(160deg, #302b63, #24243e);
+	color: white;
+	padding: 45px 30px;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+}
+
+.left-section h1 {
+	font-size: 29px;
+	margin-bottom: 20px;
+}
+
+.left-section p {
+	color: #d6d6f0;
+	line-height: 1.8;
+	font-size: 14px;
+}
+
+.left-section .tagline {
+	margin-top: 35px;
+	color: #a5b4fc;
+	font-weight: bold;
+}
+
+/* Right Section */
+.right-section {
+	width: 62%;
+	padding: 40px;
+}
+
+.right-section h2 {
+	color: #302b63;
+	font-size: 27px;
+	margin-bottom: 8px;
+}
+
+.subtitle {
+	color: #888;
+	font-size: 13px;
+	margin-bottom: 25px;
+}
+
+/* Form */
+.form-row {
+	display: flex;
+	gap: 15px;
+}
+
+.form-group {
+	flex: 1;
+	margin-bottom: 17px;
+}
+
+label {
+	display: block;
+	font-size: 13px;
+	font-weight: bold;
+	color: #444;
+	margin-bottom: 8px;
+}
+
+input {
+	width: 100%;
+	padding: 12px;
+	border: 1px solid #ddd;
+	border-radius: 7px;
+	outline: none;
+	font-size: 13px;
+}
+
+input:focus {
+	border-color: #764ba2;
+	box-shadow: 0 0 5px rgba(118, 75, 162, 0.3);
+}
+
+.register-btn {
+	width: 100%;
+	padding: 14px;
+	border: none;
+	border-radius: 7px;
+	background: linear-gradient(90deg, #667eea, #764ba2);
+	color: white;
+	font-size: 15px;
+	font-weight: bold;
+	cursor: pointer;
+	margin-top: 8px;
+}
+
+.register-btn:hover {
+	opacity: 0.9;
+}
+
+.login-link {
+	text-align: center;
+	margin-top: 20px;
+	font-size: 13px;
+	color: #777;
+}
+
+.login-link a {
+	color: #764ba2;
+	font-weight: bold;
+	text-decoration: none;
+}
+
+@media ( max-width : 650px) {
+	.register-container {
+		flex-direction: column;
+	}
+	.left-section, .right-section {
+		width: 100%;
+	}
+	.left-section {
+		padding: 30px;
+	}
+	.right-section {
+		padding: 30px 22px;
+	}
+	.form-row {
+		flex-direction: column;
+		gap: 0;
+	}
+}
+</style>
+</head>
+
+<body>
+
+	<div class="register-container">
+
+		<div class="left-section">
+
+			<h1>Campus+</h1>
+
+			<p>Welcome to Campus Property Recovery and Custody Management
+				System.</p>
+
+			<p class="tagline">Your Campus. Your Belongings. Our
+				Responsibility.</p>
+
+		</div>
+
+		<div class="right-section">
+
+			<h2>Create Account</h2>
+
+			<p class="subtitle">Register to access your campus account.</p>
+
+			<form action="register" method="post">
+
+				<div class="form-row">
+
+					<div class="form-group">
+						<label>Full Name</label> <input type="text" name="fullName"
+							placeholder="Enter your full name" required>
+					</div>
+
+
+
+				</div>
+
+				<div class="form-group">
+
+					<label>Email Address</label> <input type="email" name="email"
+						placeholder="example@gmail.com" required>
+
+				</div>
+
+				<div class="form-group">
+
+					<label>Phone Number</label> <input type="tel" name="phone"
+						placeholder="Enter phone number" required>
+
+				</div>
+
+				<div class="form-group">
+					<label>Department</label> <input type="text" name="department"
+						placeholder="Enter your department" required>
+				</div>
+
+				<div class="form-row">
+
+					<div class="form-group">
+
+						<label>Password</label> <input type="password" name="password"
+							placeholder="Create password" required>
+
+					</div>
+
+					<div class="form-group">
+
+						<label>Confirm Password</label> <input type="password"
+							name="confirmPassword" placeholder="Confirm password" required>
+
+					</div>
+
+				</div>
+
+				<button type="submit" class="register-btn">CREATE ACCOUNT</button>
+
+			</form>
+
+			<div class="login-link">
+
+				Already have an account? <a href="login.html">Login Here</a>
+
+			</div>
+
+		</div>
+
+	</div>
+
+</body>
+</html>

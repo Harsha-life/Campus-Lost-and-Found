@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Admin Operations | Campus+</title>
+
+<style>
+
+/* GENERAL STYLING */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+	font-family: Arial, sans-serif;
+}
+
+body {
+	background: #f3f2f8;
+	color: #30204f;
+}
+
+/* HEADER */
+header {
+	background: #21183e;
+	color: white;
+	padding: 20px 7%;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+
+.logo {
+	font-size: 25px;
+	font-weight: bold;
+}
+
+.logo span {
+	color: #a879e8;
+}
+
+nav a {
+	color: white;
+	text-decoration: none;
+	margin-left: 25px;
+	font-size: 14px;
+}
+
+nav a:hover {
+	color: #c5a4f5;
+}
+
+/* MAIN CONTAINER */
+.container {
+	width: 86%;
+	margin: 35px auto;
+}
+
+.page-title {
+	margin-bottom: 30px;
+}
+
+.page-title h1 {
+	margin-bottom: 8px;
+	font-size: 28px;
+}
+
+.page-title p {
+	color: #777;
+}
+
+/* COMMON SECTION */
+.section {
+	background: white;
+	padding: 28px;
+	border-radius: 14px;
+	margin-bottom: 30px;
+	box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.section h2 {
+	margin-bottom: 22px;
+	color: #39245f;
+	border-left: 5px solid #8754c7;
+	padding-left: 12px;
+	font-size: 21px;
+}
+
+/* TABLE DESIGN */
+table {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+th, td {
+	padding: 15px;
+	text-align: left;
+	border-bottom: 1px solid #eee;
+	font-size: 14px;
+}
+
+th {
+	background: #f1ebfa;
+	color: #39245f;
+}
+
+tr:hover {
+	background: #faf8fd;
+}
+
+/* STATUS */
+.status {
+	padding: 7px 12px;
+	border-radius: 20px;
+	font-size: 12px;
+	background: #fff0cf;
+	color: #9b6900;
+}
+
+.active {
+	background: #d9f5e5;
+	color: #168348;
+}
+
+/* ACTION BUTTONS */
+button {
+	border: none;
+	padding: 9px 14px;
+	border-radius: 6px;
+	color: white;
+	cursor: pointer;
+	margin: 2px;
+	font-weight: bold;
+}
+
+.approve {
+	background: #249b61;
+}
+
+.reject {
+	background: #d94b4b;
+}
+
+.view {
+	background: #7650b4;
+}
+
+button:hover {
+	opacity: 0.85;
+}
+
+/* MONTHLY REPORT SECTION */
+.monthly-section {
+	background: white;
+	padding: 30px;
+	border-radius: 15px;
+	box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+}
+
+.monthly-section h2 {
+	margin-bottom: 12px;
+	color: #39245f;
+	border-left: 5px solid #8754c7;
+	padding-left: 12px;
+}
+
+.report-intro {
+	color: #777;
+	margin-bottom: 25px;
+	font-size: 14px;
+}
+
+/* FILTER BOX */
+.filter-box {
+	background: #f7f4fc;
+	padding: 24px;
+	border-radius: 12px;
+	display: flex;
+	align-items: end;
+	gap: 18px;
+	flex-wrap: wrap;
+	margin-bottom: 30px;
+}
+
+.filter-box label {
+	display: block;
+	font-weight: bold;
+	margin-bottom: 9px;
+	font-size: 14px;
+}
+
+.filter-box select {
+	padding: 13px;
+	width: 190px;
+	border: 1px solid #d8cde9;
+	border-radius: 7px;
+	background: white;
+	outline: none;
+}
+
+.filter-box select:focus {
+	border-color: #8754c7;
+}
+
+/* REPORT BUTTONS */
+.generate-btn, .print-btn {
+	padding: 13px 20px;
+	border: none;
+	border-radius: 7px;
+	color: white;
+	font-weight: bold;
+	cursor: pointer;
+}
+
+.generate-btn {
+	background: #7046b1;
+}
+
+.print-btn {
+	background: #248b65;
+}
+
+/* REPORT HEADER */
+.report-header {
+	text-align: center;
+	padding: 30px;
+	background: linear-gradient(120deg, #34215c, #8053bb);
+	color: white;
+	border-radius: 12px;
+	margin-bottom: 28px;
+}
+
+.report-header h3 {
+	font-size: 25px;
+	margin-bottom: 10px;
+}
+
+.report-header p {
+	margin: 7px;
+	color: #eee;
+	font-size: 14px;
+}
+
+/* REPORT SUMMARY CARDS */
+.report-cards {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 20px;
+}
+
+.report-card {
+	background: #fff;
+	border: 1px solid #eee;
+	border-radius: 12px;
+	padding: 23px;
+	box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+	transition: 0.3s;
+}
+
+.report-card:hover {
+	transform: translateY(-4px);
+	box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+.report-card .icon {
+	font-size: 28px;
+	margin-bottom: 13px;
+}
+
+.report-card h3 {
+	font-size: 28px;
+	color: #7046b1;
+	margin-bottom: 8px;
+}
+
+.report-card p {
+	color: #777;
+	font-size: 14px;
+}
+
+/* ACTIVITY DETAILS */
+.report-subtitle {
+	margin: 32px 0 18px;
+	color: #39245f;
+	font-size: 19px;
+}
+
+/* REPORT NOTE */
+.report-note {
+	background: #f3effa;
+	padding: 16px;
+	border-radius: 8px;
+	color: #65527e;
+	margin-top: 22px;
+	font-size: 13px;
+	line-height: 1.6;
+}
+
+/* FOOTER */
+footer {
+	background: #21183e;
+	color: white;
+	text-align: center;
+	padding: 20px;
+	margin-top: 40px;
+	font-size: 14px;
+}
+
+/* RESPONSIVE DESIGN */
+@media ( max-width : 900px) {
+	.container {
+		width: 94%;
+	}
+	.report-cards {
+		grid-template-columns: repeat(2, 1fr);
+	}
+	header {
+		padding: 20px 4%;
+	}
+}
+
+@media ( max-width : 600px) {
+	.report-cards {
+		grid-template-columns: 1fr;
+	}
+	header {
+		flex-direction: column;
+		gap: 15px;
+	}
+	nav a {
+		margin: 8px;
+	}
+	.filter-box {
+		flex-direction: column;
+		align-items: stretch;
+	}
+	.filter-box select {
+		width: 100%;
+	}
+	.container {
+		width: 94%;
+	}
+	table {
+		display: block;
+		overflow-x: auto;
+	}
+}
+
+/* PRINT REPORT */
+@media print {
+	header, footer, .page-title, .filter-box, .section:not(.monthly-section)
+		{
+		display: none !important;
+	}
+	body {
+		background: white;
+	}
+	.container {
+		width: 100%;
+		margin: 0;
+	}
+	.monthly-section {
+		box-shadow: none;
+		border: none;
+	}
+	.report-card {
+		break-inside: avoid;
+	}
+}
+</style>
+</head>
+
+<body>
+
+	<!-- HEADER -->
+
+	<header>
+
+		<div class="logo">
+			CAMPUS<span>+</span>
+		</div>
+
+		<nav>
+			<a href="AdminDashboard.html">Dashboard</a> <a href="index.html">Home</a>
+			<a href="login.html">Logout</a>
+		</nav>
+
+	</header>
+
+
+	<div class="container">
+
+		<!-- PAGE TITLE -->
+
+		<div class="page-title">
+
+			<h1>Admin Operations</h1>
+
+			<p>Manage students, office staff, ownership claims and monthly
+				reports.</p>
+
+		</div>
+		<!-- CLAIM VERIFICATION -->
+
+		<div class="section">
+
+			<h2>Ownership Claim Verification</h2>
+
+			<form action="AdminClaimServlet" method="get">
+				<button type="submit" class="view">Load Claims</button>
+			</form>
+		</div>
+		<!-- STUDENT MANAGEMENT -->
+
+		<div class="section">
+
+			<h2>Student Management</h2>
+
+			<form action="StudentManagementServlet" method="get">
+				<button type="submit" class="view">View All Students</button>
+			</form>
+
+		</div>
+		<!-- OFFICE STAFF MANAGEMENT -->
+
+		<div class="section">
+
+			<h2>Office Staff Management</h2>
+
+			<form action="StaffManagementServlet" method="get">
+				<button type="submit" class="view">View All Office Staff</button>
+			</form>
+
+		</div>
+
+
+		<!-- MONTHLY REPORT GENERATION -->
+
+		<div class="monthly-section">
+
+			<h2>📊 Monthly Reports</h2>
+
+			<p class="report-intro">View and track monthly lost and found
+				item activities.</p>
+			<!-- REPORT FILTER -->
+
+			<form action="ReportsServlet" method="get">
+
+				<div class="filter-box">
+
+					<div>
+						<label for="month">Select Month</label> <select name="month"
+							id="month">
+							<option value="1">January</option>
+							<option value="2">February</option>
+							<option value="3">March</option>
+							<option value="4">April</option>
+							<option value="5">May</option>
+							<option value="6">June</option>
+							<option value="7">July</option>
+							<option value="8">August</option>
+							<option value="9">September</option>
+							<option value="10">October</option>
+							<option value="11" selected>November</option>
+							<option value="12">December</option>
+						</select>
+					</div>
+
+					<div>
+						<label for="year">Select Year</label> <select name="year"
+							id="year">
+							<option value="2026" selected>2026</option>
+							<option value="2027">2027</option>
+							<option value="2028">2028</option>
+						</select>
+					</div>
+
+					<button type="submit" class="generate-btn">Generate
+						Reports</button>
+
+					<button type="button" class="print-btn" onclick="window.print()">
+						🖨 Print Report</button>
+
+				</div>
+
+			</form>
+
+
+			<!-- REPORT HEADER -->
+
+			<div class="report-header">
+
+				<h3>CAMPUS+ MONTHLY REPORT</h3>
+
+				<p>Campus Property Recovery & Custody Management System</p>
+
+				<p>Report Period: November 2026</p>
+
+			</div>
+
+
+			<!-- REPORT SUMMARY -->
+
+			<div class="report-cards">
+
+				<div class="report-card">
+
+					<div class="icon">📋</div>
+
+					<h3>--</h3>
+
+					<p>Total Lost Items</p>
+
+				</div>
+
+
+				<div class="report-card">
+
+					<div class="icon">🔍</div>
+
+					<h3>--</h3>
+
+					<p>Total Found Items</p>
+
+				</div>
+
+
+				<div class="report-card">
+
+					<div class="icon">✅</div>
+
+					<h3>--</h3>
+
+					<p>Successfully Recovered</p>
+
+				</div>
+
+
+				<div class="report-card">
+
+					<div class="icon">⏳</div>
+
+					<h3>--</h3>
+
+					<p>Pending Claims</p>
+
+				</div>
+
+
+				<div class="report-card">
+
+					<div class="icon">✔️</div>
+
+					<h3>--</h3>
+
+					<p>Approved Claims</p>
+
+				</div>
+
+
+				<div class="report-card">
+
+					<div class="icon">📦</div>
+
+					<h3>--</h3>
+
+					<p>Unclaimed Items</p>
+
+				</div>
+
+			</div>
+
+
+			<!-- MONTHLY ACTIVITY DETAILS -->
+
+			<h3 class="report-subtitle">Monthly Activity Details</h3>
+
+
+			<table>
+
+				<tr>
+					<th>Activity</th>
+					<th>Total Count</th>
+				</tr>
+
+				<tr>
+					<td>Lost Item Reports</td>
+					<td>--</td>
+				</tr>
+
+				<tr>
+					<td>Found Item Submissions</td>
+					<td>--</td>
+				</tr>
+
+				<tr>
+					<td>Office Receipts Generated</td>
+					<td>--</td>
+				</tr>
+
+				<tr>
+					<td>Announcements Made</td>
+					<td>--</td>
+				</tr>
+
+				<tr>
+					<td>Ownership Claims Approved</td>
+					<td>--</td>
+				</tr>
+
+				<tr>
+					<td>Items Successfully Handed Over</td>
+					<td>--</td>
+				</tr>
+
+			</table>
+
+
+			<!-- REPORT NOTE -->
+
+			<div class="report-note">
+
+				<strong>Note:</strong> Monthly statistics will be automatically
+				calculated from the database after Java Servlet and JDBC
+				integration.
+
+			</div>
+
+		</div>
+
+	</div>
+
+
+	<!-- FOOTER -->
+
+	<footer>
+
+		<p>© 2026 Campus+ | Campus Property Recovery & Custody Management
+			System</p>
+
+	</footer>
+
+</body>
+</html>

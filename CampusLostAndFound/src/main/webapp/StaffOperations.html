@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Staff Operations | Campus+</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #f2f5f8;
+    color: #263454;
+}
+
+.navbar {
+    background: #10243e;
+    color: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #35bdf0;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    margin-left: 22px;
+    font-size: 14px;
+}
+
+.container {
+    width: 90%;
+    margin: 40px auto;
+}
+
+.heading {
+    margin-bottom: 30px;
+}
+
+.heading h1 {
+    color: #087e83;
+    font-size: 29px;
+    margin-bottom: 10px;
+}
+
+.heading p {
+    color: #777;
+    line-height: 1.6;
+}
+
+.section {
+    background: white;
+    padding: 28px;
+    border-radius: 13px;
+    margin-bottom: 30px;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.05);
+}
+
+.section h2 {
+    color: #087e83;
+    font-size: 21px;
+    margin-bottom: 22px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #e8f3f1;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+}
+
+th {
+    background: #126b75;
+    color: white;
+    padding: 14px;
+    text-align: left;
+    font-size: 13px;
+}
+
+td {
+    padding: 15px 14px;
+    border-bottom: 1px solid #eee;
+    font-size: 13px;
+    color: #555;
+}
+
+tr:hover {
+    background: #f5faf9;
+}
+
+.status {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.pending {
+    background: #fff3cd;
+    color: #9a7100;
+}
+
+.approved {
+    background: #d9f5e5;
+    color: #198754;
+}
+
+.rejected {
+    background: #ffe0e0;
+    color: #c62828;
+}
+
+.action-btn {
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    background: #087e83;
+    color: white;
+    cursor: pointer;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d8dce8;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+}
+
+.form-group textarea {
+    height: 80px;
+    resize: vertical;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(90deg, #087e83, #16a085);
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.notice {
+    background: #e8f8ef;
+    border-left: 4px solid #24a56a;
+    padding: 17px;
+    border-radius: 8px;
+    color: #286347;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-top: 20px;
+}
+
+.back {
+    display: block;
+    text-align: center;
+    margin: 25px;
+    color: #087e83;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+footer {
+    background: #10243e;
+    color: #cbd3e5;
+    text-align: center;
+    padding: 20px;
+    margin-top: 45px;
+}
+
+@media(max-width:700px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        width: 93%;
+    }
+
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="logo">CAMPUS<span>+</span></div>
+
+    <nav>
+        <a href="OfficeStaffDashboard.html">Dashboard</a>
+        <a href="Index.html">Home</a>
+        <a href="Login.html">Logout</a>
+    </nav>
+</header>
+
+<main class="container">
+
+<section class="heading">
+    <h1>Staff Operations</h1>
+    <p>
+        Manage student ownership claims, complete item handovers
+        and monitor the complete item activity history.
+    </p>
+</section>
+
+<!-- OWNERSHIP CLAIMS -->
+
+<section class="section">
+
+    <h2>🔍 Student Ownership Claims</h2>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Claim ID</th>
+                    <th>Student ID</th>
+                    <th>Found Item ID</th>
+                    <th>Item Name</th>
+                    <th>Submitted Date</th>
+                    <th>Claim Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>11</td>
+                    <td>6</td>
+                    <td>VIVO Model</td>
+                    <td>29-11-2026</td>
+                    <td><span class="status approved">APPROVED</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="notice">
+        <strong>Staff Note:</strong>
+        Only administrator-approved claims are eligible for final handover.
+    </div>
+
+</section>
+
+<!-- ITEM HANDOVER -->
+
+<section class="section">
+
+    <h2>🤝 Item Handover Registration</h2>
+
+    <form action="StaffOperationsServlet" method="post">
+
+        <input type="hidden" name="action" value="handover">
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label>Approved Claim ID</label>
+                <input type="number"
+                       name="claimsId"
+                       min="1"
+                       placeholder="Enter approved claim ID"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label>Handover Remarks</label>
+                <input type="text"
+                       name="remarks"
+                       placeholder="Enter handover remarks">
+            </div>
+
+        </div>
+
+        <button type="submit" class="submit-btn">
+            Record Item Handover
+        </button>
+
+    </form>
+
+</section>
+
+<!-- ITEM HISTORY -->
+
+<section class="section">
+
+    <h2>📚 Complete Item Activity History</h2>
+
+    <div class="table-wrapper">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>History ID</th>
+                    <th>Receipt ID</th>
+                    <th>Claim ID</th>
+                    <th>Staff ID</th>
+                    <th>Event Type</th>
+                    <th>Description</th>
+                    <th>Event Date</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>1</td>
+                    <td>1</td>
+                    <td>1</td>
+                    <td>ITEM HANDED OVER</td>
+                    <td>Item successfully handed over to student</td>
+                    <td>30-11-2026</td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+
+</section>
+
+<a href="OfficeStaffDashboard.html" class="back">
+    ← Back to Staff Dashboard
+</a>
+
+</main>
+
+<footer>
+    © 2026 Campus+ | Campus Property Recovery & Custody Management System
+</footer>
+
+</body>
+</html>
